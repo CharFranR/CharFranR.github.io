@@ -101,4 +101,38 @@ built on an electronics-cybernetics foundation (sensor-to-server systems).
 
 | # | Task | Status | Evidence |
 | --- | --- | --- | --- |
-| 1 | ODD document, mirror, branch | done | this file |
+| 1 | ODD document, mirror, branch | done | `4a26b12` |
+| 2 | Real assets curated to WebP | done | `e425254` |
+| 3 | Deterministic checker, observed red | done | `e48bc9b` (7 failures before the build) |
+| 4 | Design system | done | `4e6ec2b` |
+| 5 | ES/EN layer and site JS | done | `4e6ec2b` |
+| 6 | Home page rebuilt | done | `6488ca7` |
+| 7 | Milpa page as template | done | `bdcbfe6` |
+| 8 | Three remaining pages (delegated to gentle-ai-worker) | done | `c3bbfe5` |
+| 9 | SEO, sitemap, robots, 404, README, CV | done | `359753a` |
+| 10 | Verification | done | checker `OK — 5 pages, no failures, 0 warnings`; 11 external links return 200; desktop 1200/1440 and mobile 390 captures reviewed in ES and EN |
+| 11 | Work-unit commits on the feature branch | done | 8 commits on `feat/portfolio-refactor` |
+| 12 | Close | done | report delivered with deploy instructions |
+
+## Defects found in review and fixed
+
+| Defect | Fix |
+| --- | --- |
+| Hero h1 rendered name and role glued (`ReyesBackend`) | the role span is a block again (`styles.css`) |
+| Back link and section eyebrow rendered on the same line | back link is a block-level flex container |
+| Eyebrow dash drifted to the vertical centre when the label wrapped | `align-items: flex-start` plus a fixed offset on the pseudo-element |
+| Mobile header pushed the language toggle onto a third row | toggle moved out of the nav with explicit `order` per breakpoint |
+| Four project cards fell into three columns, leaving a hole | project grid minimum raised to 26rem, giving 2x2 |
+| Stack groups produced a ragged fourth column | stack grid minimum raised to 19rem, giving 3x2 |
+| 621 px terminal capture upscaled past its source resolution | `.figure--compact` caps it at 44rem |
+| Bombolab page showed "API reference" in English for an mdBook | new `ui.link.guide` key |
+| First project capture sat behind `loading="lazy"` for the LCP | eager with `fetchpriority="high"` |
+
+## Known limitations
+
+- The reference file `styles.css` was validated for balance and invalid tokens, not by a
+  CSS parser; visual review covered 360, 390, 768, 1200 and 1440 px.
+- `404.html` is intentionally Spanish-only and therefore excluded from the checker's
+  required page list.
+- Contrast was reviewed by hand against AA on the dark surface pair; no automated
+  audit was run.
