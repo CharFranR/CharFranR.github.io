@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.biogestor.title">Biogestor — API REST en Django para el monitoreo de biodigestores</title>
+  <meta name="description" data-i18n-content="meta.biogestor.description"
+        content="API REST en Django 4.2 con JWT y acceso por roles, cliente Next.js 14, ingesta MQTT en tiempo real, modelo de Gompertz y reportes PDF para el monitoreo de biodigestores en CIDTEA.">
+  <meta name="theme-color" content="#080b10">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Biogestor — API REST en Django para el monitoreo de biodigestores">
+  <meta property="og:description" content="Migración de un monolito a una API Django 4.2 con cliente Next.js independiente, lecturas MQTT en tiempo real y predicción de biogás con el modelo de Gompertz.">
+  <meta property="og:image" content="https://charfranr.github.io/assets/img/projects/biogestor.webp">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">OR</span>
+        <span>oscar reyes</span>
+      </a>
+      <button class="lang-toggle" type="button" id="lang-toggle">
+        <span class="lang-toggle__state" data-lang-state="es">ES</span>
+        <span aria-hidden="true">/</span>
+        <span class="lang-toggle__state" data-lang-state="en">EN</span>
+      </button>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../index.html#projects" data-i18n="ui.nav.projects">Proyectos</a>
+        <a href="../index.html#stack" data-i18n="ui.nav.stack">Stack</a>
+        <a href="../index.html#timeline" data-i18n="ui.nav.timeline">Trayectoria</a>
+        <a href="../index.html#contact" data-i18n="ui.nav.contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero page" aria-labelledby="project-title">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <p class="eyebrow" data-i18n="p.biogestor.tag">CIDTEA · ULSA</p>
+      <h1 id="project-title">Biogestor</h1>
+      <p class="lead" data-i18n="p.biogestor.lead">
+        Sistema de monitoreo de biodigestores para CIDTEA. El monolito original se separó en una API
+        REST en Django 4.2 con autenticación JWT y en un cliente Next.js 14 independiente; las
+        lecturas de los sensores llegan por MQTT y el navegador las recibe por WebSocket.
+      </p>
+
+      <dl class="factsheet">
+        <div>
+          <dt data-i18n="ui.facts.role">Rol</dt>
+          <dd data-i18n="p.biogestor.role">Desarrollo backend, product owner y frontend en formación</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.context">Contexto</dt>
+          <dd data-i18n="p.biogestor.context">CIDTEA — Universidad Tecnológica La Salle, horas de servicio social</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.stack">Stack</dt>
+          <dd>Django · PostgreSQL · Redis · MQTT · Next.js · Docker</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.links">Enlaces</dt>
+          <dd>
+            <a href="https://github.com/CharFranR/Biogestor" data-i18n="ui.link.repo">Repositorio</a> ·
+            <a href="https://charfranr.github.io/Biogestor/" data-i18n="ui.link.docs">Referencia de la API</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page">
+      <figure class="figure">
+        <img src="../assets/img/projects/biogestor.webp" width="1200" height="717" decoding="async"
+             alt="Referencia de la API de Biogestor publicada en GitHub Pages, con los endpoints de sensores, llenados e inventario">
+        <figcaption data-i18n="p.biogestor.figure">
+          La referencia de la API publicada en GitHub Pages.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="problem-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">01</p>
+        <h2 id="problem-title" data-i18n="ui.section.problem">El problema</h2>
+      </div>
+      <div class="prose">
+        <p data-i18n="p.biogestor.problem">
+          El sistema original era un monolito: la interfaz, las reglas de negocio y las lecturas de
+          los sensores vivían en el mismo proceso, así que cada cambio se desplegaba completo y las
+          dos partes no podían avanzar a su propio ritmo. Un biodigestor, además, se monitorea
+          mientras los datos llegan: sin una producción esperada contra la cual comparar, una lectura
+          aislada no dice si el proceso está trabajando bien.
+        </p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="built-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">02</p>
+        <h2 id="built-title" data-i18n="ui.section.built">Qué construí</h2>
+      </div>
+      <ul class="bullets">
+        <li>
+          <strong data-i18n="p.biogestor.b1.t">API REST en Django 4.2 con JWT</strong>
+          <span data-i18n="p.biogestor.b1.d">
+            Autenticación por token y acceso por roles. El cliente consume solo la API, sin reglas de
+            negocio duplicadas del otro lado.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.biogestor.b2.t">Cliente Next.js 14 independiente</strong>
+          <span data-i18n="p.biogestor.b2.d">
+            Aplicación en TypeScript que se despliega por separado del backend: el contrato de la API
+            es el único acoplamiento entre las dos unidades.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.biogestor.b3.t">Lecturas por MQTT, entrega por WebSocket</strong>
+          <span data-i18n="p.biogestor.b3.d">
+            Los sensores publican en Mosquitto y el backend traduce esos mensajes a WebSocket, así el
+            navegador nunca habla con el broker.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.biogestor.b4.t">Módulos de gestión</strong>
+          <span data-i18n="p.biogestor.b4.d">
+            CRUD de llenados, sensores, inventario y calibraciones sobre la misma API.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.biogestor.b5.t">Modelo de Gompertz y reportes automáticos</strong>
+          <span data-i18n="p.biogestor.b5.d">
+            El modelo estima la producción de biogás y compara lo real contra lo esperado; los
+            reportes se generan en PDF de forma automática.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="page" aria-labelledby="architecture-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">03</p>
+        <h2 id="architecture-title" data-i18n="ui.section.architecture">Arquitectura</h2>
+      </div>
+      <figure class="code-figure">
+        <figcaption data-i18n="p.biogestor.arch.caption">Unidades desplegables: la API y el cliente son procesos separados.</figcaption>
+        <pre><code>biogestor/
+├── backend/            API REST Django 4.2 + JWT (PostgreSQL, Redis 7)
+├── frontend/           cliente Next.js 14 + TypeScript
+├── mosquitto/          broker MQTT de los sensores
+├── nginx.conf
+├── docker-compose.yml  despliegue con Docker
+└── docs/               referencia de la API publicada</code></pre>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="decisions-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">04</p>
+        <h2 id="decisions-title" data-i18n="ui.section.decisions">Decisiones técnicas</h2>
+      </div>
+      <dl class="decisions">
+        <div>
+          <dt data-i18n="p.biogestor.dec1.t">Desacoplar la API antes de escalar</dt>
+          <dd data-i18n="p.biogestor.dec1.d">
+            Primero se fijó el contrato y el cliente se construyó contra él: el backend y el
+            frontend quedaron como unidades independientes en lugar de seguir creciendo dentro del
+            mismo proceso.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.biogestor.dec2.t">MQTT en el borde, WebSocket en el navegador</dt>
+          <dd data-i18n="p.biogestor.dec2.d">
+            El backend se suscribe al broker y reenvía por WebSocket, de modo que el navegador nunca
+            se conecta a Mosquitto y los sensores conservan un único punto de entrada.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.biogestor.dec3.t">Product owner para cerrar el alcance</dt>
+          <dd data-i18n="p.biogestor.dec3.d">
+            El alcance se acordó con CIDTEA antes de escribir código: qué módulos entraban, cuáles
+            quedaban fuera y en qué orden se entregaban.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page" aria-labelledby="evidence-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">05</p>
+        <h2 id="evidence-title" data-i18n="ui.section.evidence">Evidencia</h2>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__value">4</span>
+          <span class="stat__label" data-i18n="p.biogestor.stat1.label">módulos de gestión</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">2</span>
+          <span class="stat__label" data-i18n="p.biogestor.stat2.label">unidades desplegables por separado</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">1</span>
+          <span class="stat__label" data-i18n="p.biogestor.stat3.label">modelo predictivo (Gompertz)</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="project-nav page" aria-label="Navegación de proyectos">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <a class="project-nav__next" href="bombolab.html">
+        <span data-i18n="ui.next">Siguiente proyecto</span>
+        <strong>Bombolab</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-i18n="ui.footer.built">Hecho a mano con HTML, CSS y JavaScript. Sin frameworks.</p>
+      <p>© <span data-year>2026</span> Oscar Reyes · <a href="https://github.com/CharFranR">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

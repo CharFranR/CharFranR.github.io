@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.bombolab.title">Bombolab — cinemática de robots en Rust, WebAssembly y Arduino</title>
+  <meta name="description" data-i18n-content="meta.bombolab.description"
+        content="Núcleo de cinemática en Rust compilado a WebAssembly, con visualizador React y Three.js, herramientas de línea de comandos y control de un robot físico por puerto serie.">
+  <meta name="theme-color" content="#080b10">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bombolab — cinemática de robots en Rust, WebAssembly y Arduino">
+  <meta property="og:description" content="Cinemática directa, inversa y jacobiano en un solo núcleo en Rust, reutilizado por el visualizador 3D, las CLI y el robot físico.">
+  <meta property="og:image" content="https://charfranr.github.io/assets/img/projects/bombolab.webp">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">OR</span>
+        <span>oscar reyes</span>
+      </a>
+      <button class="lang-toggle" type="button" id="lang-toggle">
+        <span class="lang-toggle__state" data-lang-state="es">ES</span>
+        <span aria-hidden="true">/</span>
+        <span class="lang-toggle__state" data-lang-state="en">EN</span>
+      </button>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../index.html#projects" data-i18n="ui.nav.projects">Proyectos</a>
+        <a href="../index.html#stack" data-i18n="ui.nav.stack">Stack</a>
+        <a href="../index.html#timeline" data-i18n="ui.nav.timeline">Trayectoria</a>
+        <a href="../index.html#contact" data-i18n="ui.nav.contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero page" aria-labelledby="project-title">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <p class="eyebrow" data-i18n="p.bombolab.tag">Proyecto académico · FABRI</p>
+      <h1 id="project-title">Bombolab</h1>
+      <p class="lead" data-i18n="p.bombolab.lead">
+        Proyecto académico de cinemática y dinámica de robots. El núcleo de cálculo está en Rust y
+        se compila a WebAssembly para el visualizador 3D; el mismo núcleo mueve un brazo físico por
+        puerto serie.
+      </p>
+
+      <dl class="factsheet">
+        <div>
+          <dt data-i18n="ui.facts.role">Rol</dt>
+          <dd data-i18n="p.bombolab.role">Núcleo de cinemática en Rust y firmware de Arduino</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.context">Contexto</dt>
+          <dd data-i18n="p.bombolab.context">Proyecto académico de cinemática y dinámica de robots</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.stack">Stack</dt>
+          <dd>Rust · WebAssembly · React · Three.js · Arduino</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.links">Enlaces</dt>
+          <dd>
+            <a href="https://github.com/CharFranR/bombolab" data-i18n="ui.link.repo">Repositorio</a> ·
+            <a href="https://charfranr.github.io/bombolab/" data-i18n="ui.link.guide">Documentación</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page">
+      <figure class="figure figure--compact">
+        <img src="../assets/img/projects/bombolab.webp" width="621" height="457" decoding="async"
+             alt="Salida del núcleo de cinemática de Bombolab: matriz homogénea, cuaternión unitario y cuaternión dual de una pose">
+        <figcaption data-i18n="p.bombolab.figure">
+          Salida del núcleo de cinemática para una pose de prueba en estado estático.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="problem-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">01</p>
+        <h2 id="problem-title" data-i18n="ui.section.problem">El problema</h2>
+      </div>
+      <div class="prose">
+        <p data-i18n="p.bombolab.problem">
+          La cinemática de un brazo serie se resuelve con matrices, pero el resultado solo se puede
+          revisar si además se puede ver y mover. El proyecto tenía que cubrir cinemática directa,
+          inversa y jacobiano, alimentar un visualizador 3D y mover el robot físico, sin tres
+          implementaciones distintas del mismo cálculo.
+        </p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="built-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">02</p>
+        <h2 id="built-title" data-i18n="ui.section.built">Qué construí</h2>
+      </div>
+      <ul class="bullets">
+        <li>
+          <strong data-i18n="p.bombolab.b1.t">Cadena serie con Denavit-Hartenberg</strong>
+          <span data-i18n="p.bombolab.b1.d">
+            Robots modelados como cadenas de articulaciones rotacionales, prismáticas y de giro,
+            descritas con parámetros de Denavit-Hartenberg en la convención de Craig.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.bombolab.b2.t">Cinemática directa validada</strong>
+          <span data-i18n="p.bombolab.b2.d">
+            La posición y la orientación del extremo se comprueban por diferencias finitas.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.bombolab.b3.t">Cinemática inversa en dos etapas</strong>
+          <span data-i18n="p.bombolab.b3.d">
+            Solver de posición por mínimos cuadrados amortiguados (3×n) y solver analítico de
+            orientación para una muñeca de 2 grados de libertad.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.bombolab.b4.t">Jacobiano 3×n y modo de dibujo</strong>
+          <span data-i18n="p.bombolab.b4.d">
+            Jacobiano geométrico validado numéricamente, y un modo de dibujo con generador de poses y
+            orientación adaptativa.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.bombolab.b5.t">Un núcleo, tres consumidores</strong>
+          <span data-i18n="p.bombolab.b5.d">
+            El crate se compila con wasm-pack y lo consume el visualizador en React y Three.js; las
+            herramientas dh-solve, quaternion-solve y serial-test cubren el resto, y el Arduino Nano
+            recibe por USB a 115200 baudios el movimiento interpolado de los servos y de una pinza
+            paralela de 75 mm.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="page" aria-labelledby="architecture-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">03</p>
+        <h2 id="architecture-title" data-i18n="ui.section.architecture">Arquitectura</h2>
+      </div>
+      <figure class="code-figure">
+        <figcaption data-i18n="p.bombolab.arch.caption">Un solo núcleo en Rust y tres consumidores: navegador, línea de comandos y robot.</figcaption>
+        <pre><code>crate Rust (cinemática directa, inversa, jacobiano)
+├── wasm-pack → WASM → visualizador React + Three.js
+├── binarios CLI: dh-solve · quaternion-solve · serial-test
+└── puerto serie → Arduino Nano (115200 baudios) → servos + pinza de 75 mm</code></pre>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="decisions-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">04</p>
+        <h2 id="decisions-title" data-i18n="ui.section.decisions">Decisiones técnicas</h2>
+      </div>
+      <dl class="decisions">
+        <div>
+          <dt data-i18n="p.bombolab.dec1.t">Rust en el centro</dt>
+          <dd data-i18n="p.bombolab.dec1.d">
+            Las matemáticas necesitan determinismo y velocidad, y WebAssembly permite reutilizar
+            exactamente el mismo código dentro del navegador.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.bombolab.dec2.t">Decisiones registradas como ADR</dt>
+          <dd data-i18n="p.bombolab.dec2.d">
+            La documentación es un mdBook con ADR, no solo funciones comentadas: la puerta de
+            singularidad y el protocolo serie medido en microsegundos tienen su propia justificación.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.bombolab.dec3.t">Validar con números, no con capturas</dt>
+          <dd data-i18n="p.bombolab.dec3.d">
+            Los solvers se comprueban con pruebas numéricas en lugar de revisar capturas del
+            visualizador.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page" aria-labelledby="evidence-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">05</p>
+        <h2 id="evidence-title" data-i18n="ui.section.evidence">Evidencia</h2>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__value">3</span>
+          <span class="stat__label" data-i18n="p.bombolab.stat1.label">núcleos numéricos: directa, inversa y jacobiano</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">1</span>
+          <span class="stat__label" data-i18n="p.bombolab.stat2.label">núcleo compartido por visualizador y CLI</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">1</span>
+          <span class="stat__label" data-i18n="p.bombolab.stat3.label">robot físico controlado por puerto serie</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="project-nav page" aria-label="Navegación de proyectos">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <a class="project-nav__next" href="docker-lens.html">
+        <span data-i18n="ui.next">Siguiente proyecto</span>
+        <strong>Docker-Lens</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-i18n="ui.footer.built">Hecho a mano con HTML, CSS y JavaScript. Sin frameworks.</p>
+      <p>© <span data-year>2026</span> Oscar Reyes · <a href="https://github.com/CharFranR">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

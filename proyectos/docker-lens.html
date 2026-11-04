@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.dockerLens.title">Docker-Lens — CLI que conecta con la base de datos de un docker-compose</title>
+  <meta name="description" data-i18n-content="meta.dockerLens.description"
+        content="CLI en Rust y Python que detecta PostgreSQL, MySQL, MariaDB, MongoDB o SQLite en un docker-compose, resuelve las credenciales, encuentra la IP del contenedor y conecta sin configuración manual.">
+  <meta name="theme-color" content="#080b10">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Docker-Lens — CLI que conecta con la base de datos de un docker-compose">
+  <meta property="og:description" content="Detección heurística del motor, IP del contenedor por la API de Docker y un adaptador por motor. Publicada en PyPI como dlens-py.">
+  <meta property="og:image" content="https://charfranr.github.io/assets/img/projects/docker-lens.webp">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">OR</span>
+        <span>oscar reyes</span>
+      </a>
+      <button class="lang-toggle" type="button" id="lang-toggle">
+        <span class="lang-toggle__state" data-lang-state="es">ES</span>
+        <span aria-hidden="true">/</span>
+        <span class="lang-toggle__state" data-lang-state="en">EN</span>
+      </button>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../index.html#projects" data-i18n="ui.nav.projects">Proyectos</a>
+        <a href="../index.html#stack" data-i18n="ui.nav.stack">Stack</a>
+        <a href="../index.html#timeline" data-i18n="ui.nav.timeline">Trayectoria</a>
+        <a href="../index.html#contact" data-i18n="ui.nav.contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero page" aria-labelledby="project-title">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <p class="eyebrow" data-i18n="p.dockerLens.tag">Herramienta publicada · PyPI</p>
+      <h1 id="project-title">Docker-Lens</h1>
+      <p class="lead" data-i18n="p.dockerLens.lead">
+        Herramienta publicada en PyPI como dlens-py con licencia MIT. Lee el docker-compose.yml,
+        detecta la base de datos, resuelve la IP del contenedor por la API de Docker y abre una sesión
+        sin configuración manual.
+      </p>
+
+      <dl class="factsheet">
+        <div>
+          <dt data-i18n="ui.facts.role">Rol</dt>
+          <dd data-i18n="p.dockerLens.role">Autor de la herramienta completa</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.context">Contexto</dt>
+          <dd data-i18n="p.dockerLens.context">Proyecto personal</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.stack">Stack</dt>
+          <dd>Rust · PyO3 · Python · Click · Docker</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.links">Enlaces</dt>
+          <dd>
+            <a href="https://github.com/CharFranR/Docker-Lens" data-i18n="ui.link.repo">Repositorio</a> ·
+            <a href="https://pypi.org/project/dlens-py/" data-i18n="ui.link.pypi">PyPI</a> ·
+            <a href="https://charfranr.github.io/Docker-Lens/" data-i18n="ui.link.landing">Sitio</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page">
+      <figure class="figure">
+        <img src="../assets/img/projects/docker-lens.webp" width="1200" height="583" decoding="async"
+             alt="Landing de Docker-Lens con el comando pip install dlens-py y los enlaces a GitHub y PyPI">
+        <figcaption data-i18n="p.dockerLens.figure">
+          La landing con el comando de instalación.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="problem-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">01</p>
+        <h2 id="problem-title" data-i18n="ui.section.problem">El problema</h2>
+      </div>
+      <div class="prose">
+        <p data-i18n="p.dockerLens.problem">
+          Trabajar con la base de datos de un docker-compose obliga a repetir los mismos pasos:
+          buscar el servicio, copiar usuario, contraseña, base de datos y puerto, averiguar la IP del
+          contenedor y abrir un cliente. Son datos que ya están en el archivo y en el demonio de
+          Docker, así que el trabajo manual solo agrega pasos donde equivocarse.
+        </p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="built-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">02</p>
+        <h2 id="built-title" data-i18n="ui.section.built">Qué construí</h2>
+      </div>
+      <ul class="bullets">
+        <li>
+          <strong data-i18n="p.dockerLens.b1.t">Detección heurística del motor</strong>
+          <span data-i18n="p.dockerLens.b1.d">
+            El archivo se puntúa servicio por servicio hasta reconocer PostgreSQL, MySQL, MariaDB,
+            MongoDB o SQLite.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.dockerLens.b2.t">Credenciales leídas del servicio</strong>
+          <span data-i18n="p.dockerLens.b2.d">
+            Usuario, contraseña, base de datos y puerto salen de la propia definición del servicio.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.dockerLens.b3.t">IP del contenedor por la API de Docker</strong>
+          <span data-i18n="p.dockerLens.b3.d">
+            La resolución usa la API nativa de Docker a través de bollard, no la salida de la CLI de
+            Docker.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.dockerLens.b4.t">Un adaptador por motor</strong>
+          <span data-i18n="p.dockerLens.b4.d">
+            Los clientes psql y mysql, el driver de MongoDB y rusqlite incluido en el binario para
+            SQLite.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.dockerLens.b5.t">Núcleo en Rust con interfaz de Python</strong>
+          <span data-i18n="p.dockerLens.b5.d">
+            El núcleo en Rust 2024 se expone por PyO3 y una CLI en Click con los subcomandos info,
+            tables, query, export-csv y export-sqlite.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="page" aria-labelledby="architecture-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">03</p>
+        <h2 id="architecture-title" data-i18n="ui.section.architecture">Arquitectura</h2>
+      </div>
+      <figure class="code-figure">
+        <figcaption data-i18n="p.dockerLens.arch.caption">Del archivo a la sesión: detección, IP del contenedor, adaptador por motor y CLI.</figcaption>
+        <pre><code>docker-compose.yml
+  └── detección heurística del motor (5 motores puntuados)
+        └── IP del contenedor por la API de Docker (bollard)
+              └── adaptador por motor: psql · mysql · MongoDB · rusqlite
+                    └── CLI Click: info · tables · query · export-csv · export-sqlite</code></pre>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="decisions-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">04</p>
+        <h2 id="decisions-title" data-i18n="ui.section.decisions">Decisiones técnicas</h2>
+      </div>
+      <dl class="decisions">
+        <div>
+          <dt data-i18n="p.dockerLens.dec1.t">Núcleo en Rust por PyO3</dt>
+          <dd data-i18n="p.dockerLens.dec1.d">
+            El binario de Rust hace el trabajo y la distribución sigue siendo un paquete de Python:
+            se conserva la ergonomía de pip install sin renunciar al núcleo.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.dockerLens.dec2.t">Fallar con un mensaje claro</dt>
+          <dd data-i18n="p.dockerLens.dec2.d">
+            Cuando la detección no reconoce el motor, la herramienta explica qué encontró y qué
+            esperaba, en lugar de imprimir la traza de la excepción.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.dockerLens.dec3.t">Publicar temprano</dt>
+          <dd data-i18n="p.dockerLens.dec3.d">
+            La herramienta salió a PyPI desde la primera versión: siete entregas entre 0.1.0 y 1.0.6,
+            con el feedback de usuarios reales como guía.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page" aria-labelledby="evidence-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">05</p>
+        <h2 id="evidence-title" data-i18n="ui.section.evidence">Evidencia</h2>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__value">7</span>
+          <span class="stat__label" data-i18n="p.dockerLens.stat1.label">versiones publicadas</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">5</span>
+          <span class="stat__label" data-i18n="p.dockerLens.stat2.label">motores soportados</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">1</span>
+          <span class="stat__label" data-i18n="p.dockerLens.stat3.label">comando de instalación (pip install dlens-py)</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="project-nav page" aria-label="Navegación de proyectos">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <a class="project-nav__next" href="milpa.html">
+        <span data-i18n="ui.next">Siguiente proyecto</span>
+        <strong>Milpa</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-i18n="ui.footer.built">Hecho a mano con HTML, CSS y JavaScript. Sin frameworks.</p>
+      <p>© <span data-year>2026</span> Oscar Reyes · <a href="https://github.com/CharFranR">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
