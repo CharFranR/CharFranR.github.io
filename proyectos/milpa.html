@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.milpa.title">Milpa — backend hexagonal para un mercado agropecuario</title>
+  <meta name="description" data-i18n-content="meta.milpa.description"
+        content="Backend en Go con arquitectura hexagonal para Milpa, un mercado agropecuario: 79 rutas, seis roles, chat por WebSocket y búsqueda en Elasticsearch.">
+  <meta name="theme-color" content="#080b10">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Milpa — backend hexagonal para un mercado agropecuario">
+  <meta property="og:description" content="79 rutas, seis roles, chat por WebSocket y búsqueda en Elasticsearch sobre arquitectura hexagonal en Go.">
+  <meta property="og:image" content="https://charfranr.github.io/assets/img/projects/milpa.webp">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">OR</span>
+        <span>oscar reyes</span>
+      </a>
+      <button class="lang-toggle" type="button" id="lang-toggle">
+        <span class="lang-toggle__state" data-lang-state="es">ES</span>
+        <span aria-hidden="true">/</span>
+        <span class="lang-toggle__state" data-lang-state="en">EN</span>
+      </button>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../index.html#projects" data-i18n="ui.nav.projects">Proyectos</a>
+        <a href="../index.html#stack" data-i18n="ui.nav.stack">Stack</a>
+        <a href="../index.html#timeline" data-i18n="ui.nav.timeline">Trayectoria</a>
+        <a href="../index.html#contact" data-i18n="ui.nav.contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero page" aria-labelledby="project-title">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <p class="eyebrow" data-i18n="p.milpa.tag">Hackathon Nicaragua 2026 · Agropecuario</p>
+      <h1 id="project-title">Milpa</h1>
+      <p class="lead" data-i18n="p.milpa.lead">
+        Mercado agropecuario que conecta productores de frutas y cítricos con compradores mayoristas
+        y minoristas, sin intermediarios. Desarrollé el servidor completo: 79 rutas, seis roles y
+        tiempo real sobre arquitectura hexagonal.
+      </p>
+
+      <dl class="factsheet">
+        <div>
+          <dt data-i18n="ui.facts.role">Rol</dt>
+          <dd data-i18n="p.milpa.role">Backend: diseño y desarrollo del servidor</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.context">Contexto</dt>
+          <dd data-i18n="p.milpa.context">Hackathon Nicaragua 2026 · equipo</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.stack">Stack</dt>
+          <dd>Go · PostgreSQL · Redis · Elasticsearch · Docker</dd>
+        </div>
+        <div>
+          <dt data-i18n="ui.facts.links">Enlaces</dt>
+          <dd>
+            <a href="https://github.com/CharFranR/Milpa" data-i18n="ui.link.repo">Repositorio</a> ·
+            <a href="https://milpa.duckdns.org/" data-i18n="ui.link.live">Sitio en vivo</a> ·
+            <a href="https://github.com/CharFranR/milpaClient" data-i18n="ui.link.client">Cliente móvil</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page">
+      <figure class="figure">
+        <img src="../assets/img/projects/milpa.webp" width="1200" height="717" decoding="async"
+             alt="Portada del sitio público de Milpa: «Del campo a quien lo compra, sin intermediarios»">
+        <figcaption data-i18n="p.milpa.figure">
+          Sitio público de Milpa en milpa.duckdns.org, con la explicación del producto y el acceso al marketplace.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="problem-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">01</p>
+        <h2 id="problem-title" data-i18n="ui.section.problem">El problema</h2>
+      </div>
+      <div class="prose">
+        <p data-i18n="p.milpa.problem">
+          En Nicaragua el productor vende a un intermediario que fija el precio: el margen se pierde
+          en la cadena y la cosecha se desperdicia. La plataforma tenía que sostener catálogo,
+          negociación, chat y transacciones sobre la misma API, en un hackathon y sin sacrificar la
+          arquitectura por la prisa.
+        </p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="built-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">02</p>
+        <h2 id="built-title" data-i18n="ui.section.built">Qué construí</h2>
+      </div>
+      <ul class="bullets">
+        <li>
+          <strong data-i18n="p.milpa.b1.t">API REST de 79 rutas bajo /api/v1</strong>
+          <span data-i18n="p.milpa.b1.d">
+            Autenticación JWT con bcrypt, middleware de autorización y seis roles: agricultor, tres
+            tipos de comprador, administrador y auditor de solo lectura.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.milpa.b2.t">Dominio en puertos y adaptadores</strong>
+          <span data-i18n="p.milpa.b2.d">
+            Casos de uso aislados del transporte HTTP y de la base de datos, con adaptadores
+            intercambiables para PostgreSQL, Redis, Elasticsearch y reloj.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.milpa.b3.t">Chat y match en tiempo real</strong>
+          <span data-i18n="p.milpa.b3.d">
+            Canal WebSocket autenticado por conversación y creación automática de la conversación
+            cuando un comprador mayorista y un agricultor hacen match.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.milpa.b4.t">Búsqueda y caché</strong>
+          <span data-i18n="p.milpa.b4.d">
+            Índice en Elasticsearch con filtros, orden y paginación; caché Redis envolviendo casos
+            de uso, con TTL de cinco minutos e invalidación en las escrituras.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="p.milpa.b5.t">Operación desde el primer arranque</strong>
+          <span data-i18n="p.milpa.b5.d">
+            Migraciones automáticas, seed de datos de prueba, bootstrap idempotente del primer
+            administrador y binario de reindexado de búsqueda.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="page" aria-labelledby="architecture-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">03</p>
+        <h2 id="architecture-title" data-i18n="ui.section.architecture">Arquitectura</h2>
+      </div>
+      <figure class="code-figure">
+        <figcaption data-i18n="p.milpa.arch.caption">Capas del servidor: el transporte no conoce el dominio.</figcaption>
+        <pre><code>HTTP API (chi) + WebSocket (chat)
+        |  puertos primarios
+Casos de uso  +  caché como decorador
+        |  puertos secundarios
+PostgreSQL (pgx) | Redis | Elasticsearch | JWT | bcrypt | clock</code></pre>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="decisions-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">04</p>
+        <h2 id="decisions-title" data-i18n="ui.section.decisions">Decisiones técnicas</h2>
+      </div>
+      <dl class="decisions">
+        <div>
+          <dt data-i18n="p.milpa.dec1.t">Hexagonal antes que framework</dt>
+          <dd data-i18n="p.milpa.dec1.d">
+            chi solo existe en el adaptador primario: cambiar de transporte no toca el dominio ni
+            los casos de uso.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.milpa.dec2.t">Dos clientes, una API</dt>
+          <dd data-i18n="p.milpa.dec2.d">
+            El cliente web en React y el móvil en Flutter consumen /api/v1 sin duplicar reglas de
+            negocio en el cliente.
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="p.milpa.dec3.t">Caché en el caso de uso</dt>
+          <dd data-i18n="p.milpa.dec3.d">
+            Envolver el caso de uso, y no el repositorio, deja la invalidación donde vive la regla
+            de negocio y mantiene el adaptador de base de datos honesto.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page" aria-labelledby="evidence-title">
+      <div class="section-head">
+        <p class="eyebrow" aria-hidden="true">05</p>
+        <h2 id="evidence-title" data-i18n="ui.section.evidence">Evidencia</h2>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__value">79</span>
+          <span class="stat__label" data-i18n="p.milpa.stat1.label">rutas distintas documentadas</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">6</span>
+          <span class="stat__label" data-i18n="p.milpa.stat2.label">roles con autorización por middleware</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">2</span>
+          <span class="stat__label" data-i18n="p.milpa.stat3.label">clientes sobre la misma API</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="project-nav page" aria-label="Navegación de proyectos">
+      <a class="back-link" href="../index.html#projects" data-i18n="ui.back">Todos los proyectos</a>
+      <a class="project-nav__next" href="biogestor.html">
+        <span data-i18n="ui.next">Siguiente proyecto</span>
+        <strong>Biogestor</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-i18n="ui.footer.built">Hecho a mano con HTML, CSS y JavaScript. Sin frameworks.</p>
+      <p>© <span data-year>2026</span> Oscar Reyes · <a href="https://github.com/CharFranR">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
