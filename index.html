@@ -1,143 +1,394 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Portafolio de Oscar Reyes</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.home.title">Oscar Reyes — Backend y arquitectura de software</title>
+  <meta name="description" data-i18n-content="meta.home.description"
+        content="Estudiante de Ingeniería en Cibernética Electrónica en la ULSA. Backend en Go, Python y Rust, arquitectura hexagonal y sistemas que conectan hardware con servidores.">
+  <meta name="theme-color" content="#080b10">
+  <meta name="author" content="Oscar Francisco Reyes Guevara">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oscar Reyes — Backend y arquitectura de software">
+  <meta property="og:description"
+        content="Backend en Go, Python y Rust. Sistemas que conectan hardware con servidores: del sensor al servidor.">
+  <meta property="og:image" content="https://charfranr.github.io/assets/img/projects/milpa.webp">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
 
-    <header class="welcome-box">
-
-        <div class="column1">
-            <div class="welcome-text">
-                <h2>Bienvenido</h2>
-            </div> 
-
-            <div class="welcome-content">
-                <p>
-                    Mi nombre es Oscar Reyes, estudiante de programacion 
-                    de Nicaragua, este espacio es una ventana para mostrar 
-                    mi trabajo y seguir aprendiendo en mi camino como desarrollador
-                    y como persona.
-
-                </p>
-                    
-                <p>
-                    Mi experiencia se ha centrando en el desarrollo backend y
-                    microcontroladores por lo que este espacio tambien es mi primera vez 
-                    involucandome en el desarrollo frontend (al menos sin ayuda).
-                </p>
-            </div>
-            
-        </div>
-
-        <div class="column2">
-            <div class="welcome-img">
-                <img src="https://avatars.githubusercontent.com/u/189405345?s=400&u=c6e12272b425168216147e3c9439f1a7750cb7a2&v=4" alt="Oscar Reyes" loading="lazy">
-            </div>
-        </div>
-
-
-    </header>
-
-    <div class="project-box">
-        <h2 >
-            Proyectos Destacados
-        </h2>
-
-        <div class="project-content">
-            
-            <div class="card-box">
-
-            <div class="project-name">
-                <h4>YekpBackup</h4>
-            </div>
-
-            <div class="card-img">
-                <img src="https://github.com/CharFranR/BackUp-Project/blob/main/app/static/assets/Logo.jpg?raw=true" alt="">
-            </div>
-
-            <div class="project-description">
-                <p> 
-                    Herramienta para realizar backups de archivos
-                    enfocado a demostrar la aplicacion de la teoria
-                    computacional en las herramientas del dia a dia
-                </p>
-            </div>
-
-            <div class="project-rol">
-                <ul>
-                    <li>Programador Backend</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="card-box">
-
-            <div class="project-name">
-                <h4>Biogestor</h4>
-            </div>
-
-            <div class="card-img">
-                <img src="https://impactify.io/wp-content/uploads/2024/05/placeholder-5.png" alt="">
-            </div>
-
-            <div class="project-description">
-                <p>
-                    Herramienta integral de recoleccion, analisis y gestion
-                    de datos relacionados a un biodigestor del CIDTEA,
-                    posteriormente amplicado para satisfacer otras necesidades
-                    del centro
-                </p>
-            </div>
-
-            <div class="project-rol">
-                <ul>
-                    <li>Programador Backend</li>
-                    <li>Programador Frontend en entrenamiento</li>
-                    <li>Product Owner</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="card-box">
-
-            <div class="project-name">
-                <h4>Ambrossia</h4>
-            </div>
-
-             <div class="card-img">
-                <img src="https://impactify.io/wp-content/uploads/2024/05/placeholder-5.png" alt="">
-            </div>           
-
-            <div class="project-description">
-                <p>
-                    Enfocado en solucionar los problemas de comunicacion 
-                    de restaurantes y negocios agetriados donde el tiempo
-                    es esencial en la atencion del ciente
-                </p>
-            </div>
-
-            <div class="project-rol">
-                <ul>
-                    <li>Programador Backend</li>
-                </ul>
-            </div>
-        </div>
-
-        </div>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">OR</span>
+        <span>oscar reyes</span>
+      </a>
+      <button class="lang-toggle" type="button" id="lang-toggle">
+        <span class="lang-toggle__state" data-lang-state="es">ES</span>
+        <span aria-hidden="true">/</span>
+        <span class="lang-toggle__state" data-lang-state="en">EN</span>
+      </button>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#projects" data-i18n="ui.nav.projects">Proyectos</a>
+        <a href="#stack" data-i18n="ui.nav.stack">Stack</a>
+        <a href="#timeline" data-i18n="ui.nav.timeline">Trayectoria</a>
+        <a href="#contact" data-i18n="ui.nav.contact">Contacto</a>
+      </nav>
     </div>
+  </header>
 
-    <main class="projects">
-        
-    </main>
+  <main id="main">
+    <section class="hero page" aria-labelledby="hero-title">
+      <div class="hero__body">
+        <p class="eyebrow" data-i18n="home.hero.eyebrow">Abierto a prácticas y posiciones junior</p>
+        <h1 id="hero-title">Oscar Reyes<span data-i18n="home.hero.role">Backend y arquitectura de software</span></h1>
+        <p class="lead" data-i18n="home.hero.lead">
+          Estudio Ingeniería en Cibernética Electrónica y llevo esa base al software: APIs con
+          arquitectura explícita y sistemas que conectan hardware y servidores, del sensor al servidor.
+        </p>
+        <ul class="hero__facts">
+          <li data-i18n="home.hero.fact.location">León, Nicaragua</li>
+          <li data-i18n="home.hero.fact.study">ULSA · graduación 2027</li>
+          <li>Go · Python · Rust</li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects" data-i18n="home.hero.cta.projects">Ver proyectos</a>
+          <a class="btn btn--ghost" href="assets/cv.pdf" data-i18n="home.hero.cta.cv">Descargar CV (PDF)</a>
+        </div>
+      </div>
 
-    <footer>
-        <a href="https://github.com/CharFranR">Github</a>
-        <p>© 2026 Oscar Reyes</p>
-    </footer>
+      <aside class="datasheet" aria-labelledby="datasheet-title">
+        <div class="datasheet__head">
+          <span id="datasheet-title" data-i18n="home.dl.title">Ficha</span>
+          <span class="datasheet__status" data-i18n="home.dl.status">abierto a ofertas</span>
+        </div>
+        <dl>
+          <dt data-i18n="home.dl.role.label">Rol</dt>
+          <dd data-i18n="home.dl.role.value">Backend y arquitectura de software</dd>
+          <dt data-i18n="home.dl.focus.label">Foco</dt>
+          <dd data-i18n="home.dl.focus.value">APIs, arquitectura hexagonal, tiempo real</dd>
+          <dt data-i18n="home.dl.base.label">Base</dt>
+          <dd data-i18n="home.dl.base.value">Ing. en Cibernética Electrónica, ULSA 2023–2027</dd>
+          <dt data-i18n="home.dl.stack.label">Stack</dt>
+          <dd>Go · Python · Rust · TypeScript · Dart</dd>
+          <dt data-i18n="home.dl.infra.label">Infra</dt>
+          <dd>Linux · Docker · PostgreSQL · Nginx</dd>
+          <dt data-i18n="home.dl.langs.label">Idiomas</dt>
+          <dd data-i18n="home.dl.langs.value">Español nativo · Inglés B1</dd>
+        </dl>
+      </aside>
+    </section>
 
+    <section class="page" aria-labelledby="approach-title">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="home.pillars.eyebrow">Enfoque</p>
+        <h2 id="approach-title" data-i18n="home.pillars.title">Cómo trabajo</h2>
+        <p class="section-lead" data-i18n="home.pillars.lead">
+          Tres cosas que se repiten en todo lo que construyo, sin importar el lenguaje.
+        </p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <span class="pillar__index" aria-hidden="true">01</span>
+          <h3 data-i18n="home.pillar1.title">Arquitectura explícita</h3>
+          <p data-i18n="home.pillar1.body">
+            Puertos y adaptadores, casos de uso aislados del framework y dependencias inyectadas.
+            La estructura del código se defiende sin necesidad de explicación.
+          </p>
+        </article>
+        <article class="pillar">
+          <span class="pillar__index" aria-hidden="true">02</span>
+          <h3 data-i18n="home.pillar2.title">Del sensor al servidor</h3>
+          <p data-i18n="home.pillar2.body">
+            La formación en electrónica evita que el hardware sea una caja negra: MQTT, WebSocket,
+            protocolo serie y control de actuadores dentro del mismo sistema.
+          </p>
+        </article>
+        <article class="pillar">
+          <span class="pillar__index" aria-hidden="true">03</span>
+          <h3 data-i18n="home.pillar3.title">Rigor verificable</h3>
+          <p data-i18n="home.pillar3.body">
+            Pruebas, migraciones versionadas, documentación técnica y ADRs. Cada decisión queda
+            registrada en el repositorio, no en la memoria de quien la tomó.
+          </p>
+        </article>
+      </div>
+
+      <div class="stats" style="margin-top: clamp(1rem, 2.5vw, 1.6rem);">
+        <div class="stat">
+          <span class="stat__value">4</span>
+          <span class="stat__label" data-i18n="home.stats.projects">proyectos en detalle</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">79</span>
+          <span class="stat__label" data-i18n="home.stats.routes">rutas de API en Milpa</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">7</span>
+          <span class="stat__label" data-i18n="home.stats.releases">versiones en PyPI</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">2</span>
+          <span class="stat__label" data-i18n="home.stats.hackathons">ediciones de Hackathon Nicaragua</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="home.projects.eyebrow">Trabajo</p>
+        <h2 id="projects-title" data-i18n="home.projects.title">Proyectos</h2>
+        <p class="section-lead" data-i18n="home.projects.lead">
+          Cuatro sistemas reales, cada uno con su código, su demo y las decisiones que lo sostienen.
+        </p>
+      </div>
+
+      <div class="projects">
+        <article class="project-card">
+          <div class="project-card__media">
+            <img src="assets/img/projects/milpa.webp" width="1200" height="717" loading="lazy" decoding="async"
+                 alt="Landing del marketplace Milpa con el titular «Del campo a quien lo compra, sin intermediarios»">
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span data-i18n="projects.milpa.tag">Hackathon Nicaragua 2026</span>
+              <span class="project-card__year">2026</span>
+            </div>
+            <h3>Milpa</h3>
+            <p data-i18n="projects.milpa.summary">
+              Mercado agropecuario que conecta productores con compradores. Backend en Go con
+              arquitectura hexagonal, 79 rutas, chat por WebSocket y búsqueda en Elasticsearch.
+            </p>
+            <div class="chips">
+              <span class="chip">Go</span><span class="chip">PostgreSQL</span>
+              <span class="chip">Redis</span><span class="chip">Elasticsearch</span>
+            </div>
+            <a class="project-card__link" href="proyectos/milpa.html" data-i18n="ui.card.open">Ver el caso</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card__media">
+            <img src="assets/img/projects/biogestor.webp" width="1200" height="717" loading="lazy" decoding="async"
+                 alt="Referencia de la API de Biogestor con los endpoints de sensores, llenados e inventario">
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span data-i18n="projects.biogestor.tag">CIDTEA · ULSA</span>
+              <span class="project-card__year">2026</span>
+            </div>
+            <h3>Biogestor</h3>
+            <p data-i18n="projects.biogestor.summary">
+              Monitoreo de biodigestores: migración de un monolito a API Django con cliente Next.js,
+              ingesta MQTT en tiempo real y modelo de predicción de biogás.
+            </p>
+            <div class="chips">
+              <span class="chip">Django</span><span class="chip">MQTT</span>
+              <span class="chip">Next.js</span><span class="chip">Docker</span>
+            </div>
+            <a class="project-card__link" href="proyectos/biogestor.html" data-i18n="ui.card.open">Ver el caso</a>
+          </div>
+        </article>
+
+        <article class="project-card project-card--padded">
+          <div class="project-card__media">
+            <img src="assets/img/projects/bombolab.webp" width="621" height="457" loading="lazy" decoding="async"
+                 alt="Salida del núcleo de Bombolab: matriz homogénea, cuaternión unitario y cuaternión dual de una pose">
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span data-i18n="projects.bombolab.tag">Proyecto académico</span>
+              <span class="project-card__year">2026</span>
+            </div>
+            <h3>Bombolab</h3>
+            <p data-i18n="projects.bombolab.summary">
+              Cinemática de brazos robóticos calculada en Rust y compilada a WebAssembly, con
+              visualizador 3D y control del robot físico por puerto serie.
+            </p>
+            <div class="chips">
+              <span class="chip">Rust</span><span class="chip">WebAssembly</span>
+              <span class="chip">React</span><span class="chip">Arduino</span>
+            </div>
+            <a class="project-card__link" href="proyectos/bombolab.html" data-i18n="ui.card.open">Ver el caso</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card__media">
+            <img src="assets/img/projects/docker-lens.webp" width="1200" height="583" loading="lazy" decoding="async"
+                 alt="Landing de Docker-Lens con el comando pip install dlens-py y los enlaces a GitHub y PyPI">
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span data-i18n="projects.dockerLens.tag">Herramienta publicada</span>
+              <span class="project-card__year">2026</span>
+            </div>
+            <h3>Docker-Lens</h3>
+            <p data-i18n="projects.dockerLens.summary">
+              CLI que detecta la base de datos en tu docker-compose, resuelve las credenciales y
+              conecta sin configuración manual. Publicada en PyPI.
+            </p>
+            <div class="chips">
+              <span class="chip">Rust</span><span class="chip">PyO3</span>
+              <span class="chip">Click</span><span class="chip">Docker</span>
+            </div>
+            <a class="project-card__link" href="proyectos/docker-lens.html" data-i18n="ui.card.open">Ver el caso</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="stack" aria-labelledby="stack-title">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="home.stack.eyebrow">Herramientas</p>
+        <h2 id="stack-title" data-i18n="home.stack.title">Stack</h2>
+        <p class="section-lead" data-i18n="home.stack.lead">
+          Lo que uso seguido. Lo que solo he tocado aparece dentro de los proyectos, no acá.
+        </p>
+      </div>
+
+      <div class="stack">
+        <div class="stack__group">
+          <h3 data-i18n="home.stack.langs">Lenguajes</h3>
+          <div class="chips">
+            <span class="chip">Go</span><span class="chip">Python</span><span class="chip">Rust</span>
+            <span class="chip">TypeScript</span><span class="chip">Dart</span><span class="chip">SQL</span>
+            <span class="chip">Prolog</span><span class="chip">PHP</span><span class="chip">QML</span>
+          </div>
+        </div>
+        <div class="stack__group">
+          <h3 data-i18n="home.stack.backend">Backend y datos</h3>
+          <div class="chips">
+            <span class="chip">chi</span><span class="chip">Django</span><span class="chip">PostgreSQL</span>
+            <span class="chip">Redis</span><span class="chip">Elasticsearch</span><span class="chip">MySQL</span>
+            <span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">JWT</span>
+          </div>
+        </div>
+        <div class="stack__group">
+          <h3 data-i18n="home.stack.realtime">Tiempo real y hardware</h3>
+          <div class="chips">
+            <span class="chip">WebSocket</span><span class="chip">MQTT</span><span class="chip">UART</span>
+            <span class="chip">Arduino</span><span class="chip">WebAssembly</span>
+          </div>
+        </div>
+        <div class="stack__group">
+          <h3 data-i18n="home.stack.frontend">Frontend y clientes</h3>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Vite</span>
+            <span class="chip">Tailwind CSS</span><span class="chip">Three.js</span><span class="chip">Vue</span>
+            <span class="chip">Flutter</span>
+          </div>
+        </div>
+        <div class="stack__group">
+          <h3 data-i18n="home.stack.infra">Infraestructura</h3>
+          <div class="chips">
+            <span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">Docker Compose</span>
+            <span class="chip">Nginx</span><span class="chip">Git</span><span class="chip">PyPI</span>
+          </div>
+        </div>
+        <div class="stack__group">
+          <h3 data-i18n="home.stack.practices">Prácticas</h3>
+          <div class="chips">
+            <span class="chip" data-i18n="home.stack.practice.hexagonal">Arquitectura hexagonal</span>
+            <span class="chip">TDD</span>
+            <span class="chip">ADRs</span>
+            <span class="chip" data-i18n="home.stack.practice.docs">Documentación técnica</span>
+            <span class="chip" data-i18n="home.stack.practice.migrations">Migraciones versionadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="home.timeline.eyebrow">Trayectoria</p>
+        <h2 id="timeline-title" data-i18n="home.timeline.title">Contexto</h2>
+        <p class="section-lead" data-i18n="home.timeline.lead">
+          Dónde estudié, con quién trabajé y qué construí fuera del aula.
+        </p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline__item">
+          <p class="timeline__when">2026</p>
+          <p class="timeline__title" data-i18n="home.timeline.1.title">Hackathon Nicaragua 2026</p>
+          <p class="timeline__detail" data-i18n="home.timeline.1.detail">
+            Backend de Milpa, una plataforma de comercio agropecuario desplegada y en producción.
+          </p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when">2026</p>
+          <p class="timeline__title" data-i18n="home.timeline.2.title">Docker-Lens en PyPI</p>
+          <p class="timeline__detail" data-i18n="home.timeline.2.detail">
+            Herramienta propia publicada como dlens-py: siete versiones entre junio y agosto.
+          </p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when">2025 — 2026</p>
+          <p class="timeline__title" data-i18n="home.timeline.3.title">CIDTEA · Universidad Tecnológica La Salle</p>
+          <p class="timeline__detail" data-i18n="home.timeline.3.detail">
+            Horas sociales y desarrollo de Biogestor, incluida la migración de un monolito a una API desacoplada.
+          </p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when">2025 — 2026</p>
+          <p class="timeline__title" data-i18n="home.timeline.4.title">Club de Programación ULSA</p>
+          <p class="timeline__detail" data-i18n="home.timeline.4.detail">
+            Espacio de formación y práctica con otros estudiantes de la carrera.
+          </p>
+        </li>
+        <li class="timeline__item">
+          <p class="timeline__when">2023 — 2027</p>
+          <p class="timeline__title" data-i18n="home.timeline.5.title">Ingeniería en Cibernética Electrónica · ULSA</p>
+          <p class="timeline__detail" data-i18n="home.timeline.5.detail">
+            Electrónica, control y software dentro de la misma carrera.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="page contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="home.contact.eyebrow">Contacto</p>
+        <h2 id="contact-title" data-i18n="home.contact.title">Hablemos</h2>
+        <p class="section-lead" data-i18n="home.contact.lead">
+          Busco prácticas profesionales y posiciones junior donde la arquitectura importe.
+          Escríbeme por correo o encuéntrame en GitHub.
+        </p>
+      </div>
+
+      <div class="contact__links">
+        <a class="contact__link" href="mailto:oscarcisco.reyes@gmail.com">
+          <span data-i18n="home.contact.email.label">Correo</span>
+          <span>oscarcisco.reyes@gmail.com</span>
+        </a>
+        <a class="contact__link" href="https://github.com/CharFranR">
+          <span>GitHub</span>
+          <span>@CharFranR</span>
+        </a>
+        <a class="contact__link" href="assets/cv.pdf">
+          <span data-i18n="home.contact.cv.label">CV</span>
+          <span data-i18n="home.contact.cv.value">PDF · una página</span>
+        </a>
+        <div class="contact__link">
+          <span data-i18n="home.contact.location.label">Ubicación</span>
+          <span data-i18n="home.contact.location.value">León, Nicaragua</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p data-i18n="ui.footer.built">Hecho a mano con HTML, CSS y JavaScript. Sin frameworks.</p>
+      <p>© <span data-year>2026</span> Oscar Reyes · <a href="https://github.com/CharFranR">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
