@@ -592,7 +592,7 @@ main > section:first-of-type {
 .projects {
   display: grid;
   gap: clamp(1rem, 2.2vw, 1.5rem);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
 
 .project-card {
@@ -701,7 +701,7 @@ main > section:first-of-type {
 .stack {
   display: grid;
   gap: clamp(1.25rem, 3vw, 2rem);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
 
 .stack__group {
@@ -889,6 +889,16 @@ main > section:first-of-type {
 
 .figure img {
   width: 100%;
+}
+
+/* Terminal captures are small: cap them so they are not upscaled. */
+.figure--compact {
+  background: #060a0e;
+}
+
+.figure--compact img {
+  max-width: 44rem;
+  margin-inline: auto;
 }
 
 .figure figcaption {
