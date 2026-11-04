@@ -128,6 +128,29 @@ built on an electronics-cybernetics foundation (sensor-to-server systems).
 | Bombolab page showed "API reference" in English for an mdBook | new `ui.link.guide` key |
 | First project capture sat behind `loading="lazy"` for the LCP | eager with `fetchpriority="high"` |
 
+## Review disposition
+
+| Date | Event | State |
+| --- | --- | --- |
+| 2026-11-03 | `gentle_review inspect` on target `sha256:0b0ac012…791d9` | `ready`, next transition `review.start`, reason `fresh_target_ready` |
+| 2026-11-03 | `review.start` (`baseRef 4e81dd1`, `committedOnly`) | blocked at **preflight**, `code: lens_context_budget_exceeded` |
+| 2026-11-03 | Human decision | ship under ordinary repository policy; review in chained slices after the event |
+
+`mutation_outcome: not_started`, so no review authority was created and nothing has to
+be
+abandoned or repaired. Retrying this exact candidate cannot succeed: the reviewer
+evidence is never truncated. Scope that caused it: 21 files, +4159/−219, ~3800 changed
+text lines.
+
+**This candidate is unreviewed. There is no review verdict behind it.**
+
+Planned slices for the chained review, each its own transaction:
+
+1. `tools/check_site.py` + `assets/css/styles.css` + `assets/js/*` (contract and design
+   system).
+2. `index.html` + `assets/img/**` + `assets/cv.pdf`.
+3. `proyectos/*.html` + README/robots/sitemap/404 + this document.
+
 ## Known limitations
 
 - The reference file `styles.css` was validated for balance and invalid tokens, not by a
